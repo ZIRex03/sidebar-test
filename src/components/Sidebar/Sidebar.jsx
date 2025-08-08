@@ -62,8 +62,8 @@ const CollapseButton = styled.button`
   right: ${({ collapsed }) => (collapsed ? "-50px" : "-15px")};
 
   svg {
-    color: ${({theme}) => theme.textHover};
- }
+    color: ${({ theme }) => theme.textHover};
+  }
 `;
 
 const LogoRow = styled.div`
@@ -89,7 +89,7 @@ const LogoText = styled.span`
   font-weight: 700;
   font-size: 22px;
   opacity: ${({ collapsed }) => (collapsed ? 0 : 1)};
-  transition: opacity 0.2s ease;
+  transition: opacity 0.6s ease;
   white-space: nowrap;
   overflow: hidden;
   width: ${({ collapsed }) => (collapsed ? "0px" : "auto")};
@@ -118,20 +118,41 @@ const NavItem = styled.div`
   cursor: pointer;
   background: ${({ active, theme }) =>
     active ? theme.backgroundActive : "transparent"};
-  transition: background 0.2s;
+  transition: background 0.4s ease;
 
   animation: fadeInDown 0.5s ease-out forwards;
   opacity: 0;
 
-  &:nth-child(1) { animation-delay: 0.1s; }
-  &:nth-child(2) { animation-delay: 0.2s; }
-  &:nth-child(3) { animation-delay: 0.3s; }
-  &:nth-child(4) { animation-delay: 0.4s; }
-  &:nth-child(5) { animation-delay: 0.5s; }
-  &:nth-child(6) { animation-delay: 0.6s; }
+  &:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+  &:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  &:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  &:nth-child(4) {
+    animation-delay: 0.4s;
+  }
+  &:nth-child(5) {
+    animation-delay: 0.5s;
+  }
+  &:nth-child(6) {
+    animation-delay: 0.6s;
+  }
 
-  &:hover {
-    background: ${({ theme }) => theme.backgroundHover};
+  @media (hover: hover) {
+    &:hover {
+      background: ${({ theme }) => theme.backgroundHover};
+    }
+    &:hover svg {
+      color: ${({ theme }) => theme.textHover};
+    }
+
+    &:hover span {
+      color: ${({ theme }) => theme.textHover};
+    }
   }
 
   svg {
@@ -139,19 +160,12 @@ const NavItem = styled.div`
     height: auto;
     color: ${({ active, theme }) =>
       active ? theme.textActive : theme.textLogo};
-    transition: color 0.2s;
+    transition: color 0.4s;
   }
 
   span {
     color: ${({ active, theme }) => (active ? theme.textActive : theme.text)};
-  }
-
-  &:hover svg {
-    color: ${({ theme }) => theme.textHover};
-  }
-
-  &:hover span {
-    color: ${({ theme }) => theme.textHover};
+    transition: color 0.4s;
   }
 
   ${fadeInDown}
@@ -175,12 +189,12 @@ const ThemeCheckbox = styled.input`
 
 const ThemeToggle = styled.label`
   width: 60px;
-  height: 28px;
-  background-color: ${({theme}) => theme.background};
+  height: 29px;
+  background-color: ${({ theme }) => theme.background};
   display: flex;
   border-radius: 30px;
   transition: 0.3s all ease;
-  border: 2px solid ${({theme}) => theme.text};
+  border: 2px solid ${({ theme }) => theme.text};
   cursor: pointer;
 
   &:before {
@@ -200,7 +214,7 @@ const ThemeToggle = styled.label`
   }
 
   #theme:checked + &:before {
-    transform: translateX(34px);
+    transform: translateX(32px);
   }
 `;
 
@@ -255,7 +269,6 @@ const Sidebar = ({ toggleTheme }) => {
 
           <ThemeCheckbox type="checkbox" id="theme" />
           <ThemeToggle onClick={toggleTheme} htmlFor="theme"></ThemeToggle>
-
         </NavList>
       </NavContainer>
     </SidebarContainer>
