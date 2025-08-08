@@ -641,7 +641,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
 
   svg {
     color: ${({theme:c})=>c.textHover};
- }
+  }
 `,MG=_2.div`
   display: flex;
   align-items: center;
@@ -659,7 +659,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
   font-weight: 700;
   font-size: 22px;
   opacity: ${({collapsed:c})=>c?0:1};
-  transition: opacity 0.2s ease;
+  transition: opacity 0.6s ease;
   white-space: nowrap;
   overflow: hidden;
   width: ${({collapsed:c})=>c?"0px":"auto"};
@@ -681,39 +681,53 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
   border-radius: 8px;
   cursor: pointer;
   background: ${({active:c,theme:l})=>c?l.backgroundActive:"transparent"};
-  transition: background 0.2s;
+  transition: background 0.4s ease;
 
   animation: fadeInDown 0.5s ease-out forwards;
   opacity: 0;
 
-  &:nth-child(1) { animation-delay: 0.1s; }
-  &:nth-child(2) { animation-delay: 0.2s; }
-  &:nth-child(3) { animation-delay: 0.3s; }
-  &:nth-child(4) { animation-delay: 0.4s; }
-  &:nth-child(5) { animation-delay: 0.5s; }
-  &:nth-child(6) { animation-delay: 0.6s; }
+  &:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+  &:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  &:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  &:nth-child(4) {
+    animation-delay: 0.4s;
+  }
+  &:nth-child(5) {
+    animation-delay: 0.5s;
+  }
+  &:nth-child(6) {
+    animation-delay: 0.6s;
+  }
 
-  &:hover {
-    background: ${({theme:c})=>c.backgroundHover};
+  @media (hover: hover) {
+    &:hover {
+      background: ${({theme:c})=>c.backgroundHover};
+    }
+    &:hover svg {
+      color: ${({theme:c})=>c.textHover};
+    }
+
+    &:hover span {
+      color: ${({theme:c})=>c.textHover};
+    }
   }
 
   svg {
     width: 22px;
     height: auto;
     color: ${({active:c,theme:l})=>c?l.textActive:l.textLogo};
-    transition: color 0.2s;
+    transition: color 0.4s;
   }
 
   span {
     color: ${({active:c,theme:l})=>c?l.textActive:l.text};
-  }
-
-  &:hover svg {
-    color: ${({theme:c})=>c.textHover};
-  }
-
-  &:hover span {
-    color: ${({theme:c})=>c.textHover};
+    transition: color 0.4s;
   }
 
   ${zG}
@@ -731,7 +745,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
   position: absolute;
 `,vG=_2.label`
   width: 60px;
-  height: 28px;
+  height: 29px;
   background-color: ${({theme:c})=>c.background};
   display: flex;
   border-radius: 30px;
@@ -756,6 +770,6 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
   }
 
   #theme:checked + &:before {
-    transform: translateX(34px);
+    transform: translateX(32px);
   }
 `,Tp=({toggleTheme:c})=>{const[l,e]=L1.useState(!1),[n,s]=L1.useState("Home");return Q.jsxs(LG,{collapsed:l,children:[Q.jsxs(MG,{collapsed:l,children:[Q.jsxs(CG,{collapsed:l,children:[Q.jsx(hG,{src:uG,alt:"TensorFlow logo"}),Q.jsx(gG,{collapsed:l,children:"TensorFlow"})]}),Q.jsx(dG,{collapsed:l,onClick:()=>e(!l),children:l?Q.jsx(H3,{icon:"angle-right"}):Q.jsx(H3,{icon:"angle-left"})})]}),Q.jsxs(xG,{children:[Q.jsx(Ee,{children:mG.map(t=>Q.jsxs(Te,{active:n===t.title,onClick:()=>s(t.title),children:[Q.jsx(H3,{icon:t.icon}),Q.jsx(Fe,{collapsed:l,children:t.title})]},t.title))}),Q.jsxs(Ee,{children:[pG.map(t=>Q.jsxs(Te,{active:n===t.title,onClick:()=>s(t.title),children:[Q.jsx(H3,{icon:t.icon}),Q.jsx(Fe,{collapsed:l,children:t.title})]},t.title)),Q.jsx(yG,{type:"checkbox",id:"theme"}),Q.jsx(vG,{onClick:c,htmlFor:"theme"})]})]})]})};Tp.propTypes={toggleTheme:F.func.isRequired};const NG={background:"var(--color-sidebar-background-light-default)",backgroundHover:"var(--color-sidebar-background-light-hover)",backgroundActive:"var(--color-sidebar-background-light-active)",text:"var(--color-text-light-default)",textHover:"var(--color-text-light-hover)",textActive:"var(--color-text-light-active)",textLogo:"var(--color-text-logo-light-default)",button:"var(--color-button-background-light-default)",buttonActive:"var(--color-button-background-light-active)"},SG={background:"var(--color-sidebar-background-dark-default)",backgroundHover:"var(--color-sidebar-background-dark-hover)",backgroundActive:"var(--color-sidebar-background-dark-active)",text:"var(--color-text-dark-default)",textHover:"var(--color-text-dark-hover)",textActive:"var(--color-text-dark-active)",textLogo:"var(--color-text-logo-dark-default)",button:"var(--color-button-background-dark-default)",buttonActive:"var(--color-button-background-dark-active)"};tC.add($V);function wG(){const[c,l]=L1.useState("light"),e=()=>{l(c==="light"?"dark":"light")};return Q.jsx(rG,{theme:c==="light"?NG:SG,children:Q.jsx(Tp,{toggleTheme:e})})}u5.createRoot(document.getElementById("root")).render(Q.jsx(o1.StrictMode,{children:Q.jsx(wG,{})}));
